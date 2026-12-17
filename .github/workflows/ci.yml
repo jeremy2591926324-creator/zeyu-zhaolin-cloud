@@ -1,0 +1,42 @@
+name: Verify public edition
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests (offline, no keys, no network data)
+        run: |
+          PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Replay idempotency self-check
+        run: |
+          export PYTHONPATH=src
+          python3 -m zeyu replay --fixture fixtures/case.json --store-dir work/demo
+          python3 -m zeyu replay --fixture fixtures/case.json --store-dir work/demo | grep -q '"new_commits": 0'
+      - name: Structure scan reproducibility check
+        run: |
+          export PYTHONPATH=src
+          python3 -m zeyu structure --pool fixtures/pool-mini --as-of 2025-12-31 --out work/scan.json
+          python3 - <<'PY'
+          import json
+          got = json.load(open('work/scan.json'))
+          exp = json.load(open('fixtures/expected/structure_expected.json'))
+          assert got['symbols_with_matches'] == exp['symbols_with_matches'], (got['symbols_with_matches'], exp)
+          assert {r['symbol']: r['matched'] for r in got['results']} == exp['matched_by_symbol']
+          print('structure scan matches expected')
+          PY
