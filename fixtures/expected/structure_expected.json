@@ -1,0 +1,78 @@
+{
+  "as_of": "2025-12-31",
+  "denominator": 24,
+  "symbols_with_matches": 17,
+  "matched_by_symbol": {
+    "SYN-001": [
+      "big_wave_three",
+      "second_platform_breakout"
+    ],
+    "SYN-002": [
+      "big_wave_three"
+    ],
+    "SYN-003": [
+      "big_wave_three",
+      "second_platform_breakout",
+      "second_long_march"
+    ],
+    "SYN-004": [
+      "big_wave_three",
+      "second_long_march"
+    ],
+    "SYN-005": [
+      "four_crossings",
+      "second_platform_breakout"
+    ],
+    "SYN-006": [
+      "four_crossings",
+      "second_platform_breakout"
+    ],
+    "SYN-007": [
+      "four_crossings",
+      "second_platform_breakout"
+    ],
+    "SYN-008": [
+      "four_crossings",
+      "second_platform_breakout"
+    ],
+    "SYN-009": [
+      "four_crossings",
+      "second_platform_breakout"
+    ],
+    "SYN-010": [
+      "four_crossings",
+      "second_platform_breakout"
+    ],
+    "SYN-011": [
+      "four_crossings",
+      "second_platform_breakout"
+    ],
+    "SYN-012": [
+      "four_crossings",
+      "second_platform_breakout"
+    ],
+    "SYN-013": [
+      "four_crossings"
+    ],
+    "SYN-014": [
+      "four_crossings"
+    ],
+    "SYN-015": [
+      "four_crossings",
+      "second_platform_breakout"
+    ],
+    "SYN-016": [
+      "four_crossings"
+    ],
+    "SYN-017": [],
+    "SYN-018": [],
+    "SYN-019": [],
+    "SYN-020": [],
+    "SYN-021": [],
+    "SYN-022": [],
+    "SYN-023": [],
+    "SYN-024": [
+      "four_crossings"
+    ]
+  }
+}
