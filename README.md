@@ -32,8 +32,10 @@ judgements, accounts, data pools or credentials, and everything in
 **It is not**
 
 - investment advice, a stock-picking service, or a signal generator;
-- the author's production system (which uses full-market data, stricter
-  calibrated gates and years of accumulated state);
+- the author's live operation: his real full-market data pool, his
+  real frozen judgements and settlement state, and his accounts stay
+  private. The production structure engine itself — code and full
+  parameter file — **is** included, verbatim, under `production/`;
 - a claim that the method is profitable. Its claim is narrower and
   testable: judgements written this way can be *checked*.
 
@@ -85,6 +87,11 @@ fixtures/    case.json (synthetic research case with expected end
              state) and pool-mini/ (24 fictional daily series)
 examples/    one complete fictional worked period
 tests/       offline unit tests:  python3 -m unittest discover -s tests
+
+production/  the production structure engine, verbatim: feature
+             builder, the four detectors with wide/strict layering,
+             the evidence engine, and the full parameter file
+             (config/a1_pattern_config.yaml). Needs pandas.
 ```
 
 ## Method provenance

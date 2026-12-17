@@ -1,0 +1,206 @@
+history_window_days: 5000
+long_history_window_days: 5000
+
+model_windows:
+  sidu_chishui:
+    daily_window: 5000
+    read_window: 5000
+    weekly_window: 720
+    primary_tf: weekly
+    confirm_tf: daily
+    report_only_walked_out: true
+  second_long_march:
+    daily_window: 360
+    read_window: 900
+    weekly_window: 120
+    primary_tf: weekly
+    confirm_tf: daily
+    report_only_walked_out: true
+  third_wave:
+    daily_window: 220
+    read_window: 560
+    weekly_window: 80
+    primary_tf: weekly_daily
+    confirm_tf: dual
+  second_platform_breakout:
+    daily_window: 100
+    read_window: 180
+    weekly_window: 26
+    primary_tf: daily
+    confirm_tf: weekly_filter
+
+calendar:
+  after_close_effective_date_cutoff_hour: 15
+  after_close_effective_date_cutoff_minute: 0
+
+source:
+  provider: eastmoney
+  providers: [eastmoney, baidu, mootdx, akshare]
+  timeout: 10
+  retry: 2
+  sleep_sec: 0.15
+  max_consecutive_failures: 3
+
+llm:
+  enabled: true
+  provider: lm_studio
+  model: gpt-oss
+  base_url: http://127.0.0.1:1234/v1/chat/completions
+  api_key_env: ''
+  temperature: 0.0
+  timeout_seconds: 120
+  validation_retry_count: 1
+  fail_mode: require_local_llm
+  require_available: false
+  mode: auxiliary_only
+  response_format_json: false
+  max_output_tokens: 1200
+
+scope:
+  default: manual
+  # 0 means no cap. A1 full_market should use the complete daily quote universe.
+  max_codes_full_market: 0
+  max_codes_active_pool: 0
+
+bars:
+  use_qfq_for_structure: true
+  use_raw_for_price_behavior: true
+
+features:
+  ma_windows: [5, 10, 20, 60, 120]
+  volume_ma_windows: [5, 20]
+  wave_window_max: 360
+  enable_chip_profile_approx: false
+  enable_legacy_sidu_features: false
+  allow_deprecated_legacy_sidu_features: false
+
+platform:
+  min_days: 25
+  max_days: 70
+  width_pct_max: 16
+  width_pct_strict: 10
+  breakout_close_buffer_pct: 1.0
+  retest_tolerance_pct: 3.0
+
+volume:
+  breakout_ratio_min: 1.30
+  mild_expansion_ratio_min: 1.10
+  contraction_ratio_max: 0.90
+
+sidu_chishui:
+  canonical_version: sidu_chishui_main_river_reference_active_mature_v2026_06_16
+  deprecated_legacy_cluster_logic: true
+  allow_legacy_sidu_detector: false
+  output_only_main_river_layer: true
+  non_counting_zones:
+    - reference_zone
+    - old_battlefield
+    - transition_noise
+    - weak_touch
+  canonical_summary: "旧战场/紫色参照区只定背景，不参与1/2/3/4计数；右侧主河岸层才开始区域级试探计数；只有第三/第四次后突破站稳或回踩又起才算成型。"
+  min_history: 220
+  min_daily_bars: 420
+  min_weekly_bars: 60
+  max_weekly_bars: 720
+  pivot_radius: 2
+  pressure_tolerance_pct: 5.0
+  zone_gap_weeks: 5
+  max_overshoot_pct: 120.0
+  river_return_tolerance_pct: 8.0
+  min_spacing_weeks: 6
+  max_cluster_weeks: 520
+  max_candidate_river_levels: 32
+  reference_lookback_weeks: 420
+  require_reference_zone: true
+  min_reference_to_active_gap_weeks: 12
+  min_reference_zone_weeks: 8
+  min_reference_amplitude_pct: 28.0
+  min_reference_high_vs_river_pct: 8.0
+  min_structure_weeks: 26
+  pre_base_lookback_weeks: 220
+  min_post_reference_settlement_weeks: 24
+  min_post_reference_base_depth_pct: 18.0
+  min_base_to_first_attack_weeks: 8
+  max_active_attack_zone_weeks: 52
+  min_numbered_attack_overshoot_pct: -2.0
+  min_major_early_attack_overshoot_pct: 12.0
+  min_major_early_attack_count: 2
+  max_final_attack_to_confirmation_weeks: 16
+  min_first_impulse_score: 70.0
+  min_attack_quality_score: 50.0
+  require_base_before_first_attack: true
+  min_structure_height_pct: 18.0
+  min_structure_height_atr: 2.5
+  min_crossing_amplitude_pct: 8.0
+  min_crossing_amplitude_atr: 1.5
+  min_large_crossing_count: 2
+  large_crossing_amplitude_pct: 12.0
+  min_pullback_depth_pct: 6.0
+  breakout_buffer_pct: 1.0
+  breakout_atr_min: 0.5
+  breakout_volume_min: 1.1
+  breakout_volume_max: 2.8
+  require_mature_confirmation: true
+  retest_tolerance_pct: 4.0
+  relaunch_buffer_pct: 1.0
+  relaunch_volume_min: 1.0
+  max_retest_days: 160
+  retest_relaunch_max_days: 160
+  max_breakout_days_after_attack: 220
+  require_outcome_confirmation_for_formal_a1: false
+  outcome_min_days: 20
+  outcome_window_days: 160
+  outcome_gain_min_pct: 12.0
+  outcome_hold_above_river_ratio_min: 0.55
+  extension_from_B_max_pct: 18.0
+  hold_days: 5
+  hold_above_breakout_days: 5
+  indicator_confirm_min: 2
+
+second_long_march:
+  min_daily_bars: 220
+  min_weekly_bars: 60
+  first_leg_gain_pct_min: 30
+  first_leg_days_min: 60
+  first_leg_weeks_min: 12
+  rest_days_min: 40
+  rest_weeks_min: 8
+  rest_volume_ratio_max: 1.0
+  trend_reclaim_min_hits: 3
+  breakout_buffer_pct: 1.0
+  volume_ratio_min: 1.20
+  volume_ratio_max: 2.00
+  rsi14_confirm_min: 55
+  hold_above_breakout_days: 3
+
+third_wave:
+  wave1_gain_pct_min: 18
+  retracement_min: 0.382
+  retracement_max: 0.70
+  breakout_buffer_pct: 0.5
+  volume_ratio_min: 1.30
+
+second_platform_breakout:
+  first_breakout_required: true
+  retest_required: true
+  second_breakout_required: true
+  volume_ratio_min: 1.30
+  close_above_platform_buffer_pct: 0.5
+
+output_policy:
+  raw_hit_hard_evidence_max: 2
+  observe_hard_evidence_min: 3
+  watch_hard_evidence_min: 4
+  assist_hard_evidence_min: 3
+  invalid_evidence_risk_min: 2
+  detection_per_target_warning: 0.30
+  raw_hits_debug_only: true
+
+policy:
+  candidate_scan_allowed: false
+  decision_scan_allowed: false
+  allow_confirmed_word: false
+  max_confidence_subjective_models: medium
+  forbid_buy_sell: true
+  forbid_target_price: true
+  forbid_return_promise: true

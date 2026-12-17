@@ -1,11 +1,12 @@
 """Four structural patterns — a minimal, readable teaching version.
 
-The production engine behind the original research is far stricter
-(calibrated gates, sector context, multi-scale confirmation).  This
-module distils the *shape* of the four patterns into transparent,
-parameterised detectors so a reader can see what is being looked for
-and adapt the thresholds.  Treat every hit as a candidate for human
-judgement, never as a signal.
+This module distils the *shape* of the four patterns into transparent,
+parameterised detectors so a reader can see what is being looked for.
+The production engine — calibrated gates, weekly/daily multi-scale
+confirmation, wide/strict evidence layering, and its full parameter
+file — is published verbatim in the top-level ``production/``
+directory; start here for the shapes, go there for the real gates.
+Treat every hit as a candidate for human judgement, never as a signal.
 
 The four patterns:
 
