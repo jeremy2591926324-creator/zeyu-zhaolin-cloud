@@ -28,6 +28,11 @@ jobs:
           export PYTHONPATH=src
           python3 -m zeyu replay --fixture fixtures/case.json --store-dir work/demo
           python3 -m zeyu replay --fixture fixtures/case.json --store-dir work/demo | grep -q '"new_commits": 0'
+      - name: Production engine smoke test
+        run: |
+          python3 -m pip install --quiet pandas
+          python3 production/smoke_test.py | tee smoke.log
+          grep -q 'SMOKE OK' smoke.log
       - name: Structure scan reproducibility check
         run: |
           export PYTHONPATH=src
